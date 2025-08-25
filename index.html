@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>গ্রাম্য স্বাদ - খাঁটি ঘি, মধু ও সরিষার তেলের সম্ভার</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts (Bengali) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <!-- Custom CSS -->
+    <style>
+        /* কালার কোড:
+           প্রধান রঙ: #800000 (ডিপ মেরুন)
+           সহযোগী রঙ: #D4AF37 (উষ্ণ গোল্ড)
+           পটভূমির রঙ: #F5F5DC (হালকা বেইজ)
+           লেখার রঙ: #2F4F4F (ডার্ক স্লেট গ্রে)
+        */
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #F5F5DC; /* হালকা বেইজ পটভূমি */
+            color: #2F4F4F;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            padding: 1rem 0;
+        }
+        .navbar-brand {
+            font-family: 'Tiro Bangla', serif;
+            font-weight: 700;
+            font-size: 2.2rem;
+            color: #800000 !important; /* প্রধান রঙ */
+        }
+        .nav-link {
+            color: #2F4F4F !important;
+            font-weight: 600;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #800000 !important; /* প্রধান রঙ */
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background-image: linear-gradient(rgba(47, 79, 79, 0.7), rgba(47, 79, 79, 0.7)), url('https://images.unsplash.com/photo-1542852840-75d55160824b?q=80&w=2070&auto=format=fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 140px 0;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-size: 4rem;
+            font-weight: 700;
+        }
+        .hero-section p {
+            font-size: 1.4rem;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title h2 {
+            font-weight: 700;
+            color: #2F4F4F;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 15px;
+            font-size: 2.5rem;
+        }
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #D4AF37, #C09B2D);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Product Card Styles */
+        .product-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+        .product-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .product-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+        .product-card .card-body {
+            padding: 25px;
+        }
+        .product-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #800000; /* প্রধান রঙ */
+            text-align: center;
+        }
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2F4F4F;
+            margin: 10px 0;
+            text-align: center;
+        }
+        .btn-order {
+            background-color: #D4AF37; /* সহযোগী রঙ */
+            color: #2F4F4F;
+            font-weight: 700;
+            border-radius: 8px;
+            padding: 12px 35px;
+            transition: all 0.3s;
+            border: none;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+        .btn-order:hover {
+            background-color: #c09b2d;
+            color: #2F4F4F;
+        }
+
+        /* "কেন আমাদের থেকে কিনবেন?" Section */
+        .why-choose-us {
+            padding: 80px 0;
+            background-color: #fff;
+        }
+        .feature-box {
+            text-align: center;
+            padding: 20px;
+        }
+        .feature-box .icon {
+            font-size: 3rem;
+            color: #D4AF37;
+            margin-bottom: 20px;
+            height: 70px;
+        }
+        .feature-box h4 {
+            font-weight: 600;
+            color: #800000;
+            margin-bottom: 10px;
+        }
+        .feature-box p {
+            color: #6c757d;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+        }
+        .contact-section h3 {
+            font-weight: 700;
+            color: #800000;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #2F4F4F; /* ডার্ক স্লেট গ্রে */
+            color: #F5F5DC;
+            padding: 30px 0;
+            text-align: center;
+        }
+        .footer p {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- হেডার বা নেভিগেশন বার -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">গ্রাম্য স্বাদ</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">হোম</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">পণ্য তালিকা</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#why-us">আমাদের বৈশিষ্ট্য</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">যোগাযোগ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- হিরো সেকশন -->
+    <header class="hero-section">
+        <div class="container">
+            <h1>ঐতিহ্যের স্বাদ, বিশুদ্ধতার প্রতিশ্রুতি</h1>
+            <p>আপনার পরিবারের জন্য সরাসরি গ্রাম থেকে সংগৃহীত খাঁটি পণ্য।</p>
+        </div>
+    </header>
+
+    <!-- আমাদের পণ্য সেকশন -->
+    <section id="products" class="py-5 my-4">
+        <div class="container">
+            <div class="section-title">
+                <h2>আমাদের পণ্যসম্ভার</h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <!-- Product 1: Ghee -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <img src="https://dookanpat.s3.ap-southeast-1.amazonaws.com/uploads/all/A9PE3kwkwvgj8uiOtv0hVEFsGhg2QjoYDOHqPRDR.jpg" alt="ঘি">
+                        <div class="card-body">
+                            <h3 class="product-title">খাঁটি গাওয়া ঘি</h3>
+                            <p class="product-price">৳ ১,৪০০ <small>/কেজি</small></p>
+                            <a href="tel:+8801XXXXXXXXX" class="btn btn-order"> <i class="fas fa-shopping-bag me-2"></i> অর্ডার করুন</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2: Honey -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                         <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?q=80&w=1974&auto=format&fit=crop" alt="মধু">
+                        <div class="card-body">
+                            <h3 class="product-title">সুন্দরবনের খাঁটি মধু</h3>
+                            <p class="product-price">৳ ১,২০০ <small>/কেজি</small></p>
+                            <a href="tel:+8801XXXXXXXXX" class="btn btn-order"> <i class="fas fa-shopping-bag me-2"></i> অর্ডার করুন</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3: Mustard Oil -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <img src="https://sourceofagro.com/frd-data/img/product/2024/05/_194_frd_1715147285.jpg" alt="সরিষার তেল">
+                        <div class="card-body">
+                            <h3 class="product-title">ঘানি ভাঙা সরিষার তেল</h3>
+                            <p class="product-price">৳ ৩৫০ <small>/লিটার</small></p>
+                            <a href="tel:+8801XXXXXXXXX" class="btn btn-order"> <i class="fas fa-shopping-bag me-2"></i> অর্ডার করুন</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- কেন আমাদের থেকে কিনবেন? Section -->
+    <section id="why-us" class="why-choose-us">
+        <div class="container">
+            <div class="section-title">
+                <h2>কেন আমাদের থেকে কিনবেন?</h2>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <div class="icon"><i class="fas fa-leaf"></i></div>
+                        <h4>শতভাগ বিশুদ্ধ</h4>
+                        <p>আমরা পণ্যের বিশুদ্ধতা নিয়ে কোনো আপস করি না। প্রতিটি পণ্য শতভাগ খাঁটি এবং প্রাকৃতিক।</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <div class="icon"><i class="fas fa-home"></i></div>
+                        <h4>ঐতিহ্যবাহী প্রস্তুত প্রণালী</h4>
+                        <p>আমাদের পণ্যগুলো ঐতিহ্যবাহী এবং ঘরোয়া পদ্ধতিতে তৈরি, যা সঠিক স্বাদ ও পুষ্টি নিশ্চিত করে।</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <div class="icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <h4>সরাসরি খামার থেকে</h4>
+                        <p>মধ্যস্বত্বভোগী ছাড়া সরাসরি খামারিদের কাছ থেকে পণ্য সংগ্রহ করি, যা পণ্যের মান নিশ্চিত করে।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- যোগাযোগ সেকশন -->
+    <section id="contact" class="contact-section text-center">
+        <div class="container">
+            <div class="section-title">
+                <h2>আমাদের সাথে যোগাযোগ</h2>
+            </div>
+            <h3>অর্ডার করতে বা যেকোনো তথ্যের জন্য কল করুন</h3>
+            <h2 class="my-4" style="color: #800000; font-weight: 700;">
+                <a href="tel:+8801XXXXXXXXX" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-phone-alt"></i> +৮৮০ ১৭২৮ ৬১৪৪১৪
+                </a>
+            </h2>
+            <p><strong>ইমেইল:</strong> <a href="mailto:info@grammosaad.com">info@grammosaad.com</a> | <strong>ঠিকানা:</strong> সাথিয়া, পাবনা-৬৬০০</p>
+        </div>
+    </section>
+
+    <!-- ফুটার -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; ২০২৫ গ্রাম্য স্বাদ। সর্বস্বত্ব সংরক্ষিত।</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</body>
+</html>
